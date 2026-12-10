@@ -1,4 +1,10 @@
-# Butterfly paper reproduction (arXiv:2606.03517)
+[![tests](https://github.com/cycle-in/butterfly-reproduction/actions/workflows/tests.yml/badge.svg)](https://github.com/cycle-in/butterfly-reproduction/actions/workflows/tests.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+[![arXiv:2606.03517](https://img.shields.io/badge/arXiv-2606.03517-b31b1b.svg)](https://arxiv.org/abs/2606.03517)
+
+# butterfly-reproduction
+
+[简体中文](README.md) | English
 
 Independent reproduction of **Scalable On-Hardware Training of Quantum Neural
 Networks and Application to Clinical Data Imputation** (Mathur, Barkoutsos,
@@ -8,18 +14,6 @@ and benchmark experiments:
 
 **magic-state init + butterfly circuit (RBS gate network) + layerwise
 training + parallel parameter shift.**
-
-Highlights:
-
-- **Zero quantum-SDK dependency**: ships a real-amplitude simulator with
-  adjoint gradients; training and benchmarks run fully locally;
-- **Exact 32-qubit simulation**: the paper uses an MPS approximation at this
-  scale; this reproduction uses exact pairing algebra — a strictly stronger
-  claim;
-- **RBS→2CNUM decomposition self-check**: least-squares fitted, numerical
-  residual ~2e-13;
-- **Real-hardware translation check**: 16q/32q circuits verified on the
-  Origin Wukong superconducting chip (see [hardware/](hardware/)).
 
 ## Results
 
@@ -58,6 +52,16 @@ MICE(linear) 0.7131 / zero & mean 0.7025 / MICE(forest) 0.7006.
    (`bfly/circuit.py`).
 4. Parallel parameter shift (paper eqs. (6)(7)) is implemented in
    `bfly/shift.py` and cross-checked bitwise against adjoint gradients.
+
+## What's stronger than the paper
+
+- **Exact 32-qubit simulation**: the paper uses an MPS approximation at this
+  scale; this reproduction exploits the pairing-algebra structure of RBS
+  butterfly circuits for **exact** simulation — a strictly stronger claim.
+- **Zero quantum-SDK dependency**: ships a real-amplitude simulator with
+  adjoint gradients; training and benchmarks run fully locally.
+- **RBS→2CNUM decomposition self-check**: least-squares fitted, numerical
+  residual ~2e-13.
 
 ## Real-hardware check
 
@@ -107,6 +111,12 @@ python aggregate_bfly16.py     # -> benchmark_n16_summary.json
 
 Requires Python 3.10+, numpy, scipy (`decompose.py` uses `scipy.optimize`).
 The dataset is bundled (UCI id=519, public license).
+
+## Citation
+
+To cite this reproduction, use [`CITATION.cff`](CITATION.cff) at the repo
+root (GitHub exposes it via the "Cite this repository" button with BibTeX
+export).
 
 ## License
 

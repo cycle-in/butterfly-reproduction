@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this reproduction in your work, please cite it."
+title: "butterfly-reproduction: independent reproduction of Butterfly on-hardware QNN training (arXiv:2606.03517)"
+authors:
+  - alias: cycle-in
+    website: "https://github.com/cycle-in"
+type: software
+license: MIT
+repository-code: "https://github.com/cycle-in/butterfly-reproduction"
+keywords:
+  - quantum-computing
+  - quantum-machine-learning
+  - paper-reproduction
+  - parameter-shift
+version: v0.1.0
+date-released: "2026-12-10"
