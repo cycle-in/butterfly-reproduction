@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+benchmark_log.txt
+benchmark16_log.txt
+benchmark_console.txt
+benchmark16_console.txt
+*.npz
+.DS_Store
