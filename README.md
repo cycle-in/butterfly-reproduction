@@ -30,6 +30,10 @@
 
 经典插补基线（n=16 下游 AUC）：KNN 0.7356 / MICE(linear) 0.7131 / zero & mean 0.7025 / MICE(forest) 0.7006。
 
+![benchmark](fig/benchmark_auc.png)
+
+（图可用 `python scripts/make_figure.py` 从仓库自带数据重新生成，需 matplotlib。）
+
 ### 结论（诚实口径）
 
 1. 论文的方法学主张成立：**层式训练收敛更稳、方差更小**，j=7 下量子模型与经典 MLP 匹配（+0.005，处于种子噪声带边缘）；j=11 上三类方法无差异。
@@ -63,6 +67,7 @@
 | `bfly/data.py` | 临床数据 + MCAR 缺失 + 经典插补基线 + 下游 AUC |
 | `bfly/train.py` | 层式 / 联合训练 + MLP 对照 |
 | `bfly/tests/` | 60+ 断言（模拟器、梯度、电路、配对、分解） |
+| `scripts/make_figure.py` | 从仓库自带数据重新生成 fig/benchmark_auc.png |
 
 结果文件：`bfly/benchmark_n8_summary.json`、`bfly/benchmark_n16_summary.json` 与逐种子 `bfly/results_hybrid*.json`（n=16 种子 0 与被替换的旧实现逐位一致，保证数值行为可回归）。
 
@@ -80,6 +85,16 @@ python aggregate_bfly16.py     # 汇总为 benchmark_n16_summary.json
 ```
 
 依赖：Python 3.10+，numpy，scipy（`decompose.py` 用 `scipy.optimize`）。数据已附仓库（UCI id=519，公开许可），无需另外下载。
+
+## 姊妹仓库
+
+同一作者的其他论文复现：
+
+- [nbfnet-low-vram-reproduction](https://github.com/cycle-in/nbfnet-low-vram-reproduction)
+  —— NBFNet（NeurIPS 2021）单张 6GB 矿卡对齐官方 4×V100 数字，含崩溃取证；
+- [qelm-reproduction](https://github.com/cycle-in/qelm-reproduction)
+  —— QELM 量子储备池复现（arXiv:2603.13005），本源悟空三规模真机验证 +
+  原始数据发布（真机管线与本仓库的硬件验证同期完成）。
 
 ## 引用
 

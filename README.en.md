@@ -39,6 +39,11 @@ classification AUC (protocol per paper §III).
 Classical imputation baselines (n=16 downstream AUC): KNN 0.7356 /
 MICE(linear) 0.7131 / zero & mean 0.7025 / MICE(forest) 0.7006.
 
+![benchmark](fig/benchmark_auc.png)
+
+(The figure regenerates from the bundled data via `python
+scripts/make_figure.py`, requires matplotlib.)
+
 ### Conclusions (honest framing)
 
 1. The paper's methodological claim holds: **layerwise training is more
@@ -90,6 +95,7 @@ chain. The submission client is not part of this repo.)
 | `bfly/data.py` | clinical data + MCAR missing + classical baselines + AUC |
 | `bfly/train.py` | layerwise / joint training + MLP control |
 | `bfly/tests/` | 60+ assertions (sim, gradients, circuit, pairing, decomposition) |
+| `scripts/make_figure.py` | regenerates fig/benchmark_auc.png from bundled data |
 
 Result files: `bfly/benchmark_n8_summary.json`,
 `bfly/benchmark_n16_summary.json` and per-seed `bfly/results_hybrid*.json`
@@ -111,6 +117,18 @@ python aggregate_bfly16.py     # -> benchmark_n16_summary.json
 
 Requires Python 3.10+, numpy, scipy (`decompose.py` uses `scipy.optimize`).
 The dataset is bundled (UCI id=519, public license).
+
+## Sister repositories
+
+Other paper reproductions by the same author:
+
+- [nbfnet-low-vram-reproduction](https://github.com/cycle-in/nbfnet-low-vram-reproduction)
+  — NBFNet (NeurIPS 2021) on a single 6 GB mining GPU matching the official
+  4×V100 numbers, with crash forensics;
+- [qelm-reproduction](https://github.com/cycle-in/qelm-reproduction)
+  — QELM quantum-reservoir reproduction (arXiv:2603.13005) with a
+  three-scale real-hardware validation on Origin Wukong and released raw
+  data (its hardware pipeline was built alongside this repo's checks).
 
 ## Citation
 
